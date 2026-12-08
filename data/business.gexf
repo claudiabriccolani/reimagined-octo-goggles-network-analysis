@@ -1,0 +1,127 @@
+<?xml version='1.0' encoding='utf-8'?>
+<gexf xmlns="http://www.gexf.net/1.2draft" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.gexf.net/1.2draft http://www.gexf.net/1.2draft/gexf.xsd" version="1.2">
+  <meta lastmodifieddate="2026-12-08">
+    <creator>NetworkX 3.7</creator>
+  </meta>
+  <graph defaultedgetype="undirected" mode="static" name="Business network">
+    <attributes mode="static" class="node">
+      <attribute id="0" title="wealth" type="long" />
+      <attribute id="1" title="priorates" type="long" />
+    </attributes>
+    <nodes>
+      <node id="Acciaiuoli" label="Acciaiuoli">
+        <attvalues>
+          <attvalue for="0" value="10" />
+          <attvalue for="1" value="53" />
+        </attvalues>
+      </node>
+      <node id="Albizzi" label="Albizzi">
+        <attvalues>
+          <attvalue for="0" value="36" />
+          <attvalue for="1" value="65" />
+        </attvalues>
+      </node>
+      <node id="Barbadori" label="Barbadori">
+        <attvalues>
+          <attvalue for="0" value="55" />
+          <attvalue for="1" value="0" />
+        </attvalues>
+      </node>
+      <node id="Bischeri" label="Bischeri">
+        <attvalues>
+          <attvalue for="0" value="44" />
+          <attvalue for="1" value="12" />
+        </attvalues>
+      </node>
+      <node id="Castellani" label="Castellani">
+        <attvalues>
+          <attvalue for="0" value="20" />
+          <attvalue for="1" value="22" />
+        </attvalues>
+      </node>
+      <node id="Ginori" label="Ginori">
+        <attvalues>
+          <attvalue for="0" value="32" />
+          <attvalue for="1" value="0" />
+        </attvalues>
+      </node>
+      <node id="Guadagni" label="Guadagni">
+        <attvalues>
+          <attvalue for="0" value="8" />
+          <attvalue for="1" value="21" />
+        </attvalues>
+      </node>
+      <node id="Lamberteschi" label="Lamberteschi">
+        <attvalues>
+          <attvalue for="0" value="42" />
+          <attvalue for="1" value="0" />
+        </attvalues>
+      </node>
+      <node id="Medici" label="Medici">
+        <attvalues>
+          <attvalue for="0" value="103" />
+          <attvalue for="1" value="53" />
+        </attvalues>
+      </node>
+      <node id="Pazzi" label="Pazzi">
+        <attvalues>
+          <attvalue for="0" value="48" />
+          <attvalue for="1" value="0" />
+        </attvalues>
+      </node>
+      <node id="Peruzzi" label="Peruzzi">
+        <attvalues>
+          <attvalue for="0" value="49" />
+          <attvalue for="1" value="42" />
+        </attvalues>
+      </node>
+      <node id="Pucci" label="Pucci">
+        <attvalues>
+          <attvalue for="0" value="3" />
+          <attvalue for="1" value="0" />
+        </attvalues>
+      </node>
+      <node id="Ridolfi" label="Ridolfi">
+        <attvalues>
+          <attvalue for="0" value="27" />
+          <attvalue for="1" value="38" />
+        </attvalues>
+      </node>
+      <node id="Salviati" label="Salviati">
+        <attvalues>
+          <attvalue for="0" value="10" />
+          <attvalue for="1" value="35" />
+        </attvalues>
+      </node>
+      <node id="Strozzi" label="Strozzi">
+        <attvalues>
+          <attvalue for="0" value="146" />
+          <attvalue for="1" value="74" />
+        </attvalues>
+      </node>
+      <node id="Tornabuoni" label="Tornabuoni">
+        <attvalues>
+          <attvalue for="0" value="48" />
+          <attvalue for="1" value="0" />
+        </attvalues>
+      </node>
+    </nodes>
+    <edges>
+      <edge source="Barbadori" target="Castellani" id="0" />
+      <edge source="Barbadori" target="Ginori" id="1" />
+      <edge source="Barbadori" target="Medici" id="2" />
+      <edge source="Barbadori" target="Peruzzi" id="3" />
+      <edge source="Bischeri" target="Guadagni" id="4" />
+      <edge source="Bischeri" target="Lamberteschi" id="5" />
+      <edge source="Bischeri" target="Peruzzi" id="6" />
+      <edge source="Castellani" target="Lamberteschi" id="7" />
+      <edge source="Castellani" target="Peruzzi" id="8" />
+      <edge source="Ginori" target="Medici" id="9" />
+      <edge source="Guadagni" target="Lamberteschi" id="10" />
+      <edge source="Lamberteschi" target="Peruzzi" id="11" />
+      <edge source="Medici" target="Pazzi" id="12" />
+      <edge source="Medici" target="Salviati" id="13" />
+      <edge source="Medici" target="Tornabuoni" id="14" />
+    </edges>
+  </graph>
+</gexf>

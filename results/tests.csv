@@ -1,0 +1,12 @@
+test,x,y,subset,n,statistic,observed,p_perm_two_sided,p_classical_naive,n_perm,seed
+spearman_permutation,marriage degree,wealth,all 16 families,16,spearman_rho,0.3969,0.1287,0.128,10000,20261209
+spearman_permutation,marriage betweenness,wealth,all 16 families,16,spearman_rho,0.1211,0.652,0.6551,10000,20261209
+spearman_permutation,marriage eigenvector,wealth,all 16 families,16,spearman_rho,0.4359,0.0973,0.0914,10000,20261209
+spearman_permutation,marriage degree,priorates,priorates zero_as_real,16,spearman_rho,0.5858,0.0198,0.0171,10000,20261209
+spearman_permutation,marriage betweenness,priorates,priorates zero_as_real,16,spearman_rho,0.5092,0.0456,0.0439,10000,20261209
+spearman_permutation,marriage eigenvector,priorates,priorates zero_as_real,16,spearman_rho,0.5455,0.0302,0.0288,10000,20261209
+spearman_permutation,marriage degree,priorates,priorates zero_as_missing,10,spearman_rho,0.1301,0.7261,0.7201,10000,20261209
+spearman_permutation,marriage betweenness,priorates,priorates zero_as_missing,10,spearman_rho,-0.0729,0.8498,0.8413,10000,20261209
+spearman_permutation,marriage eigenvector,priorates,priorates zero_as_missing,10,spearman_rho,0.0851,0.8247,0.8152,10000,20261209
+spearman_permutation,marriage betweenness,wealth,excluding Medici,15,spearman_rho,-0.0492,0.8523,0.8618,10000,20261209
+QAP,marriage adjacency,business adjacency,all 16 families,120,pearson_r (phi),0.3719,0.0007,0.0,10000,20261209

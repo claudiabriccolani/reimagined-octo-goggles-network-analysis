@@ -81,19 +81,28 @@ def statistics(G):
     }
 
 
-def sample_null(G, rng):
-    """Degree-preserving random graphs from a double-edge-swap chain."""
+def degree_preserving_samples(G, seed=SEED, n_samples=N_SAMPLES):
+    """Yield n_samples degree-preserving random graphs from a double-edge-swap
+    chain. Also used by burt_test.py, so that both tests are computed on the
+    very same random networks.
+
+    The same graph object is mutated and re-yielded: compute what you need
+    from it before asking for the next sample.
+    """
+    rng = random.Random(seed)
     m = G.number_of_edges()
     burn_in, thin = 100 * m, 10 * m
     H = G.copy()
     nx.double_edge_swap(H, nswap=burn_in, max_tries=burn_in * 100, seed=rng)
     degrees = dict(G.degree())
-    rows = []
-    for _ in range(N_SAMPLES):
+    for _ in range(n_samples):
         nx.double_edge_swap(H, nswap=thin, max_tries=thin * 100, seed=rng)
-        rows.append(statistics(H))
-    assert dict(H.degree()) == degrees, "degree sequence changed"
-    return pd.DataFrame(rows)
+        assert dict(H.degree()) == degrees, "degree sequence changed"
+        yield H
+
+
+def sample_null(G):
+    return pd.DataFrame(statistics(H) for H in degree_preserving_samples(G))
 
 
 def summarise(observed, null, subset):
@@ -170,8 +179,7 @@ def main():
     RESULTS_DIR.mkdir(exist_ok=True)
     G = load_marriage()
     observed = statistics(G)
-    rng = random.Random(SEED)
-    null = sample_null(G, rng)
+    null = sample_null(G)
 
     rows = summarise(observed, null, "all degree-preserving graphs")
     connected = null[null["connected"]]

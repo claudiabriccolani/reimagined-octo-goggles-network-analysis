@@ -1,0 +1,5 @@
+statistic,subset,n_samples,tail,observed,null_mean,null_p5,null_p95,p_one_sided
+constraint,all degree-preserving graphs,10000,lower,0.2099,0.245,0.1667,0.3314,0.3436
+effective_size,all degree-preserving graphs,10000,upper,5.6667,5.3931,4.6667,6.0,0.3966
+constraint,connected graphs only,8696,lower,0.2099,0.2418,0.1667,0.3235,0.3677
+effective_size,connected graphs only,8696,upper,5.6667,5.4168,5.0,6.0,0.4229

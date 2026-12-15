@@ -1,0 +1,7 @@
+statistic,subset,n_samples,observed,null_mean,null_p95,share_null_ge_observed,p_one_sided
+medici_betweenness,all degree-preserving graphs,10000,0.4524,0.3803,0.5175,0.1926,0.1927
+max_betweenness,all degree-preserving graphs,10000,0.4524,0.3861,0.5181,0.2022,0.2023
+freeman_betweenness,all degree-preserving graphs,10000,0.3835,0.3138,0.4456,0.1803,0.1804
+medici_betweenness,connected graphs only,8696,0.4524,0.3987,0.5227,0.2215,0.2216
+max_betweenness,connected graphs only,8696,0.4524,0.4049,0.5238,0.2325,0.2326
+freeman_betweenness,connected graphs only,8696,0.3835,0.3281,0.4508,0.2073,0.2074

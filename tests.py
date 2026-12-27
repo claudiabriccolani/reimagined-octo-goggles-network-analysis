@@ -4,7 +4,7 @@ Step 3 - Permutation tests.
 Reads data/ (attributes, edge lists) and results/centrality_marriage.csv
 (written by centrality.py) and runs:
 
-1. Node-level permutation tests of the Spearman correlation between
+1. Node-level permutation tests of the Pearson correlation between
    marriage-network centrality (degree, betweenness, eigenvector) and
    (a) wealth, (b) priorates.
 2. QAP test of the correlation between the marriage and the business
@@ -15,7 +15,7 @@ betweenness vs wealth is plotted in results/perm_wealth.png.
 
 Why permutation tests
 ---------------------
-Classical tests (the t-approximation behind scipy's Spearman p-value,
+Classical tests (the t-test behind scipy's Pearson p-value on nodes,
 Pearson on dyads) assume independent observations. Network data violate
 this: a family's betweenness depends on everyone else's ties, and the dyads
 sharing a family are not independent. Permutation tests make no such
@@ -93,30 +93,31 @@ def p_two_sided(null, observed):
     return (k + 1) / (len(null) + 1)
 
 
-def spearman_permutation(x, y):
-    """Spearman's rho with a node-level permutation test.
+def pearson_permutation(x, y):
+    """Pearson's r with a node-level permutation test.
 
-    Spearman = Pearson correlation of the ranks (ties -> average rank).
     Under H0 (the attribute is unrelated to network position) the
     attribute values are exchangeable across families, so the null is
     built by shuffling y across nodes while x, the centralities, which
     carry the network's dependence structure, stay fixed.
+    Pearson uses the raw values, so a single extreme family (the Medici's
+    betweenness, the Strozzi's wealth) can weigh heavily on r; the
+    "excluding Medici" row shows how much.
     """
     mask = ~(np.isnan(x) | np.isnan(y))
     x, y = x[mask], y[mask]
-    rx = stats.rankdata(x) - (len(x) + 1) / 2       # centred ranks
-    ry = stats.rankdata(y) - (len(y) + 1) / 2
-    denom = np.linalg.norm(rx) * np.linalg.norm(ry)
+    xc, yc = x - x.mean(), y - y.mean()             # mean is permutation-invariant
+    denom = np.linalg.norm(xc) * np.linalg.norm(yc)
 
-    observed = rx @ ry / denom
+    observed = xc @ yc / denom
     rng = np.random.default_rng(SEED)               # same draws for each test
     perms = rng.permuted(np.tile(np.arange(len(y)), (N_PERM, 1)), axis=1)
-    null = ry[perms] @ rx / denom
+    null = yc[perms] @ xc / denom
     return {
         "n": int(mask.sum()),
         "observed": observed,
         "p_perm": p_two_sided(null, observed),
-        "p_classical_naive": stats.spearmanr(x, y).pvalue,
+        "p_classical_naive": stats.pearsonr(x, y).pvalue,
         "null": null,
     }
 
@@ -172,14 +173,14 @@ def plot_null(panels, path):
         ax.axvline(obs, color="#222222", linewidth=1.5)
         ax.axvline(-obs, color="#222222", linewidth=1, linestyle=(0, (3, 3)))
         ax.text(0.02, 0.96,
-                f"observed ρ = {obs:.2f} (solid line)\n"
+                f"observed r = {obs:.2f} (solid line)\n"
                 f"two-sided p = {res['p_perm']:.3f}",
                 transform=ax.transAxes, ha="left", va="top", zorder=5,
                 fontsize=8.5, color="#222222",
                 bbox=dict(facecolor="white", edgecolor="none", pad=2))
         ax.set_title(f"{title} (n = {res['n']})", fontsize=10, loc="left",
                      color="#222222")
-        ax.set_xlabel("Spearman ρ under random relabelling", fontsize=9,
+        ax.set_xlabel("Pearson r under random relabelling", fontsize=9,
                       color="#444444")
         ax.set_xlim(-1, 1)
         ax.set_ylim(0, (c_mid + c_ext).max() * 1.3)     # headroom for the label
@@ -218,24 +219,24 @@ def main():
     df = load()
     rows, figure_panels = [], []
 
-    # 1-2. Spearman permutation tests, marriage centralities vs attributes
+    # 1-2. Pearson permutation tests, marriage centralities vs attributes
     targets = [("wealth", "all 16 families", df["wealth"].astype(float))]
     targets += [("priorates", f"priorates {c}", priorates(df, c))
                 for c in PRIORATES_CODINGS]
     for attr, subset, y in targets:
         for m in MEASURES:
-            res = spearman_permutation(df[m].to_numpy(float), y.to_numpy())
-            rows.append(row("spearman_permutation", f"marriage {m}", attr,
-                            subset, res, "spearman_rho"))
+            res = pearson_permutation(df[m].to_numpy(float), y.to_numpy())
+            rows.append(row("pearson_permutation", f"marriage {m}", attr,
+                            subset, res, "pearson_r"))
             if m == "betweenness" and attr == "wealth":
                 figure_panels.append(("All families", res))
 
     # Robustness: is the betweenness-wealth association driven by the Medici?
     no_medici = df[df["family"] != FOCAL]
-    res = spearman_permutation(no_medici["betweenness"].to_numpy(float),
+    res = pearson_permutation(no_medici["betweenness"].to_numpy(float),
                                no_medici["wealth"].to_numpy(float))
-    rows.append(row("spearman_permutation", "marriage betweenness", "wealth",
-                    f"excluding {FOCAL}", res, "spearman_rho"))
+    rows.append(row("pearson_permutation", "marriage betweenness", "wealth",
+                    f"excluding {FOCAL}", res, "pearson_r"))
     figure_panels.append((f"Excluding {FOCAL}", res))
 
     # 3. QAP: marriage vs business adjacency

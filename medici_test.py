@@ -83,7 +83,7 @@ def statistics(G):
 
 def degree_preserving_samples(G, seed=SEED, n_samples=N_SAMPLES):
     """Yield n_samples degree-preserving random graphs from a double-edge-swap
-    chain. Also used by burt_test.py, so that both tests are computed on the
+    chain. Also used by clustering_test.py, so that both tests are computed on the
     very same random networks.
 
     The same graph object is mutated and re-yielded: compute what you need

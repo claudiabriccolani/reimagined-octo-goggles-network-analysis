@@ -49,6 +49,7 @@ reproducible. Steps 4 and 5 take about 20 seconds each.
 
 | Report | File | Produced by |
 |---|---|---|
+| Figure 1 | `results/marriage_betweeness_gephi.png` | Gephi, from `data/marriage.gexf` (node size = betweenness) |
 | Table 1 | `data/summary.csv` | `load_data.py` |
 | Table 2 | `results/centrality_marriage.csv` | `centrality.py` |
 | Table 3 | `results/tests.csv` | `tests.py` |
@@ -56,6 +57,17 @@ reproducible. Steps 4 and 5 take about 20 seconds each.
 | Table 5 | `results/medici_clustering.csv` | `clustering_test.py` |
 | Figure 2 | `results/perm_wealth.png` | `tests.py` |
 | Figure 3 | `results/medici_null.png` | `medici_test.py` |
+
+## Additional outputs
+
+Files produced by the scripts but not used in the report:
+
+| File | Produced by | Content |
+|---|---|---|
+| `results/marriage_betweenness.png` | `centrality.py` | Marriage network drawn in Python, node size = betweenness, colour = wealth |
+| `results/medici_clustering.png` | `clustering_test.py` | Null distribution of the Medici's local clustering, with the observed value |
+| `results/centrality_business.csv` | `centrality.py` | Centrality scores of all families in the business network |
+| `results/freeman_centralization_marriage.csv` | `centrality.py` | Freeman degree and betweenness centralisation of the marriage network |
 
 ## Note on the priorates data
 
